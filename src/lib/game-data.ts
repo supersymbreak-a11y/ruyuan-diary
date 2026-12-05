@@ -159,6 +159,18 @@ export const DEFAULT_POOLS = [
     archived: false,
     createdAt: "2026-11-12T00:00:00.000Z",
   },
+  {
+    id: "limited-fu-zhong-gu-fei",
+    name: "负钟顾飞",
+    type: "limited" as const,
+    upNames: ["张飞", "钟繇"],
+    pity: 0,
+    upPity: 0,
+    guaranteedUp: false,
+    cover: "/covers/fu-zhong-gu-fei.png",
+    archived: false,
+    createdAt: "2026-12-05T00:00:00.000Z",
+  },
 ];
 
 export const SSR_AGENTS = [
