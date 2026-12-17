@@ -171,6 +171,18 @@ export const DEFAULT_POOLS = [
     archived: false,
     createdAt: "2026-12-05T00:00:00.000Z",
   },
+  {
+    id: "limited-tian-ji-jun-li",
+    name: "天机骏利",
+    type: "limited" as const,
+    upNames: ["蒯良", "卢植"],
+    pity: 0,
+    upPity: 0,
+    guaranteedUp: false,
+    cover: "/covers/tian-ji-jun-li.png",
+    archived: false,
+    createdAt: "2026-12-17T00:00:00.000Z",
+  },
 ];
 
 export const SSR_AGENTS = [
@@ -249,6 +261,8 @@ export const SSR_AGENTS = [
   "酆公玖",
   "陈纪",
   "周忠",
+  "卢植",
+  "蒯良",
 ];
 
 /**
@@ -337,6 +351,8 @@ export function portraitSrc(name: string) {
       "酆公玖": "/portraits/feng-gong-jiu.png",
       "陈纪": "/portraits/chen-ji.png",
       "周忠": "/portraits/zhou-zhong.png",
+      "卢植": "/portraits/lu-zhi.png",
+      "蒯良": "/portraits/kuai-liang.png",
     };
   if (bundledPortraits[safeName]) {
     // Public assets live under the Vite base path on GitHub Pages
