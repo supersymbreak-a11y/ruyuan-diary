@@ -27,6 +27,8 @@ const STATIC_AI_BANNER_NAMES = new Set([
 ]);
 
 export function staticAiCoverForPool(name: string) {
+  // The pool was renamed; keep it bound to the original, unchanged banner asset.
+  if (name === "天弧封狼") return "/covers/ai/天封孤狼.png";
   return STATIC_AI_BANNER_NAMES.has(name) ? `/covers/ai/${name}.png` : undefined;
 }
 
