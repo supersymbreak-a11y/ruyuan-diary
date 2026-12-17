@@ -123,10 +123,13 @@ function normalizePools(pools: Pool[]): Pool[] {
     { ...permanent, cover: staticAiCoverForPool(permanent.name) ?? permanent.cover, type: "permanent", archived: false },
     ...pools.filter((pool) => pool.id !== "permanent" && pool.id !== "limited-current").map((pool): Pool => {
       const type: PoolType = pool.type === "anniversary" ? "anniversary" : "limited";
+      const correctedName = pool.name === "天封孤狼" ? "天弧封狼" : pool.name;
       return {
         ...pool,
+        name: correctedName,
         // Apply newly bundled covers to existing local records that were
         // created before the banner assets were added.
+        // Resolve by the original saved name so legacy pools keep their banner.
         cover: staticAiCoverForPool(pool.name) ?? builtinCovers.get(pool.id) ?? pool.cover,
         type,
         upNames: type === "limited" || pool.id === "anniversary-yuan-men-qian-jiang" ? pool.upNames : [],
